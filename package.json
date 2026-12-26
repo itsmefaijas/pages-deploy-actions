@@ -1,0 +1,1 @@
+{ "name": "pages-deploy-actions", "version": "1.0.0", "private": true, "description": "GitHub Pages workflows and a zero-dependency static site checker", "bin": { "site-check": "site-check.js" }, "scripts": { "test": "node --test", "check": "node site-check.js site --strict" }, "author": "Faijas Thacharakkal", "license": "MIT", "engines": { "node": ">=18" } }

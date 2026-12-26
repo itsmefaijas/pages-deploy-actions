@@ -1,0 +1,18 @@
+# Check a static site on every push and pull request: broken internal links, missing anchors and files,
+# images without alt text, missing lang/title, duplicate ids, heading jumps and unlabeled form fields.
+# Copy to .github/workflows/ together with site-check.js and lib/check.js, and set SITE_DIR.
+name: Site check
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  SITE_DIR: site
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site-check.js "$SITE_DIR"
