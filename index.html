@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pages Deploy Actions: GitHub Pages workflow maker and site checker</title>
+<meta name="description" content="Make a GitHub Actions workflow that publishes your site to GitHub Pages, and check your site for broken links and accessibility mistakes right in the browser.">
+<link rel="stylesheet" href="styles.css"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0A1A2F"><meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://itsmefaijas.github.io/pages-deploy-actions/">
+<meta property="og:title" content="Pages Deploy Actions"><meta property="og:description" content="Make a GitHub Pages workflow in a minute and check your site for broken links in the browser.">
+</head>
+<body>
+<header class="top"><h1>Pages Deploy Actions</h1><nav class="tabs" aria-label="Sections"><a href="#make">Make a workflow</a> <a href="#checker">Check a site</a> <a href="#files">Ready-made files</a></nav></header>
+<main>
+<p class="lead">Publish any static site to GitHub Pages with GitHub's own actions, and catch broken links and accessibility mistakes before your visitors do. Everything here runs in your browser.</p>
+
+<section class="card" id="make">
+  <h2>Make a workflow</h2>
+  <div class="row"><label class="field"><span>What kind of site?</span><select id="preset"><option value="plain">Plain HTML in the repository root</option><option value="docs">Plain HTML in a docs folder</option><option value="vite">Vite (Vue, Svelte, React…)</option><option value="react">Create React App</option><option value="astro">Astro</option><option value="next">Next.js static export</option><option value="eleventy">Eleventy</option><option value="jekyll">Jekyll</option></select></label>
+  <fieldset class="seg"><legend>How it is made</legend><label><input type="radio" name="kind" value="static" checked> Files as they are</label><label><input type="radio" name="kind" value="node"> Built with Node</label><label><input type="radio" name="kind" value="jekyll"> Jekyll</label></fieldset></div>
+  <div class="row"><label class="field" id="fDir"><span>Folder to publish</span><input id="dir" value="." spellcheck="false"><small>"." is the whole repository.</small></label><label class="field" id="fOut" hidden><span>Build output folder</span><input id="out" value="dist" spellcheck="false"></label>
+  <label class="field"><span>Branch</span><input id="branch" value="main" spellcheck="false"></label></div>
+  <div class="row" id="nodeOpts" hidden><label class="field"><span>Package manager</span><select id="pm"><option>npm</option><option>pnpm</option><option>yarn</option></select><small id="pmNote"></small></label><label class="field"><span>Build script and Node version</span><span class="pair"><input id="build" value="build" aria-label="Build script name" spellcheck="false"><select id="node" aria-label="Node version"><option>22</option><option>20</option><option>24</option></select></span></label></div>
+  <fieldset class="seg"><legend>Before publishing</legend><label><input type="checkbox" id="check" checked> Check links and accessibility</label><label><input type="checkbox" id="strict"> Stop on warnings too</label><label><input type="checkbox" id="orphans"> Warn about orphan pages</label></fieldset>
+  <div class="row"><label class="field"><span>Project site path (for links that start with /)</span><input id="base" placeholder="/your-repo/" spellcheck="false"><small>Leave empty for a user site or a custom domain.</small></label><label class="field"><span>Custom domain (optional)</span><input id="cname" placeholder="www.example.com" spellcheck="false"></label></div>
+  <div class="row"><label class="field"><span>Also publish on a schedule</span><select id="sched"><option value="">Only when I push</option><option value="0 3 * * *">Every day</option><option value="0 3 * * 1">Every Monday</option><option value="0 3 1 * *">On the 1st of each month</option><option value="custom">Custom cron…</option></select><input id="cron" placeholder="0 6 * * 1" hidden spellcheck="false" aria-label="Custom cron"><small id="cronNote"></small></label>
+  <label class="field"><span>Manual button</span><span><input type="checkbox" id="manual" checked style="width:auto"> Add a "Run workflow" button in the Actions tab</span></label></div>
+  <pre class="yaml" id="yaml" tabindex="0" aria-label="Your workflow"></pre>
+  <div class="actions"><button type="button" id="copy">Copy workflow</button><button type="button" id="dl">Download pages.yml</button><button type="button" id="share">Copy a link to these choices</button></div>
+  <p class="note" id="msg" aria-live="polite">Save it as <code>.github/workflows/pages.yml</code>, then in Settings → Pages choose <strong>GitHub Actions</strong> as the source.</p>
+</section>
+
+<section class="card" id="checker">
+  <h2>Check a site here</h2>
+  <p class="muted">Choose your site's folder (the one with <code>index.html</code>). Nothing is uploaded: the check runs on this page.</p>
+  <label class="drop" id="drop"><input type="file" id="folder" webkitdirectory multiple aria-label="Choose a folder"><strong>Choose a folder</strong> or drop HTML files here</label>
+  <div class="row"><label class="field"><span>Project site path</span><input id="cbase" placeholder="/your-repo/" spellcheck="false"></label><fieldset class="seg"><legend>Options</legend><label><input type="checkbox" id="corph"> Orphan pages</label><label><input type="checkbox" id="cwarn" checked> Show warnings</label></fieldset></div>
+  <div id="sum" class="stats" aria-live="polite"></div>
+  <table id="res" hidden><thead><tr><th>Where</th><th>Problem</th><th>Kind</th></tr></thead><tbody></tbody></table>
+  <div class="actions" id="resAct" hidden><button type="button" id="csv">Download the list (CSV)</button><button type="button" id="again">Check again</button></div>
+</section>
+
+<section class="card" id="files">
+  <h2>Ready-made files</h2>
+  <table><tbody id="wf"></tbody></table>
+  <p class="muted">Run the checker on your computer with <code>node site-check.js site --strict</code>. Options: <code>--base /repo/</code>, <code>--orphans</code>, <code>--ignore drafts/</code>, <code>--external</code> (links to other sites) and <code>--json</code>.</p>
+  <p><a href="site/index.html">See the sample site</a> that this repository checks on every push.</p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/pages-deploy-actions">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
+<script src="lib/check.js"></script><script src="lib/workflow.js"></script><script src="app.js"></script>
+</body></html>

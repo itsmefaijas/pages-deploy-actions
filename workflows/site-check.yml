@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node site-check.js "$SITE_DIR"
+      - run: node site-check.js "$SITE_DIR"   # add --strict, --base /your-repo/ or --orphans if you like

@@ -1,0 +1,21 @@
+# Every Monday, check the site and every link to other websites, so dead links show up even when nobody pushes.
+# Copy to .github/workflows/ together with site-check.js and lib/check.js, and set SITE_DIR.
+# A failed run sends the usual GitHub Actions email to the person who set up the workflow.
+name: Weekly link check
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SITE_DIR: site
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site-check.js "$SITE_DIR" --external
