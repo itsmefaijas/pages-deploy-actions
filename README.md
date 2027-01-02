@@ -45,4 +45,4 @@ Outside GitHub it prints `file:line: kind: message`; inside GitHub Actions it pr
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
